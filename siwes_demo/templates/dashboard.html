@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><title>SIWES Dashboard</title></head>
+<body style="font-family:Arial;padding:20px;background:#f0f2f5;"><h2>👋 Welcome, {{ request.user.email }}</h2>
+<p><strong>Program:</strong> {{ profile.program }} | <strong>Location:</strong> {{ profile.location_pref }}</p>
+{% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+{% for m in matches %}
+  <div style="background:white;padding:15px;margin:10px 0;border-left:5px solid #28a745;border-radius:5px;">
+    <h3 style="margin:0;">{{ m.job.title }} @ {{ m.job.company }}</h3>
+    <p>📍 {{ m.job.location }} | ✅ <strong>Match: {{ m.score }}%</strong></p>
+    <p>✅ Matched: {{ m.matched|join:", " }}</p>
+    {% if m.missing %}<p style="color:#dc3545;">⚠️ Learn: {{ m.missing|join:", " }}</p>{% endif %}
+  </div>
+{% empty %}<p>No matches. Add more skills or change location preference.</p>{% endfor %}
+<hr><a href="/admin/">🛠 Admin Panel</a> | <a href="/logout/">🚪 Logout</a></body></html>
